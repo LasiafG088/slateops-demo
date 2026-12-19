@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlateOps 2.0 — Interactive Product Demo (Synthetic Data)</title>
+  <meta name="description" content="60-second interactive product walkthrough of SlateOps 2.0: brand-scoped POS sell-through for independent beverage retail, built with synthetic data." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ctext x='7' y='23' font-family='Inter,sans-serif' font-weight='700' font-size='19' fill='%23FFFFFF'%3ES%3C/text%3E%3Ccircle cx='23.5' cy='21' r='2.5' fill='%230D7A72'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="demo-shell">
+    <!-- Top Guided Walkthrough Bar -->
+    <header class="guide-bar" role="banner">
+      <div class="guide-bar-inner">
+        <div class="guide-brand">
+          <span class="wordmark" aria-label="SlateOps">SlateOps<span class="wordmark-dot">.</span></span>
+          <span class="env-pill" title="All accounts, SKUs, and register lines shown here are synthetic">
+            <span class="env-dot" aria-hidden="true"></span>
+            Interactive Demo · Synthetic Data
+          </span>
+        </div>
+
+        <nav class="step-nav" aria-label="60-second walkthrough steps">
+          <button type="button" class="step-btn is-active" data-step="1" aria-current="step">
+            <span class="step-num">1</span>
+            <span class="step-text"><span class="step-text-full">Supplier Invite</span><span class="step-text-short">Invite</span></span>
+          </button>
+          <span class="step-sep" aria-hidden="true"></span>
+          <button type="button" class="step-btn" data-step="2">
+            <span class="step-num">2</span>
+            <span class="step-text"><span class="step-text-full">Retailer Privacy Filter</span><span class="step-text-short">Filter</span></span>
+          </button>
+          <span class="step-sep" aria-hidden="true"></span>
+          <button type="button" class="step-btn" data-step="3">
+            <span class="step-num">3</span>
+            <span class="step-text"><span class="step-text-full">Rep Shelf Alerts</span><span class="step-text-short">Alerts</span></span>
+          </button>
+        </nav>
+
+        <div class="guide-actions">
+          <button type="button" class="btn-subtle" id="open-notes-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>Build Notes</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Contextual narrator strip -->
+      <div class="narrator-strip" id="narrator-strip" aria-live="polite">
+        <div class="narrator-inner">
+          <span class="narrator-badge" id="narrator-badge">Step 1 of 3 · Supplier Admin</span>
+          <p class="narrator-copy" id="narrator-copy">A supplier scopes an invite strictly to its own SKUs and assigns a territory rep before any store ever connects.</p>
+          <button type="button" class="narrator-next" id="narrator-next">
+            <span id="narrator-next-label">Next: Retailer View</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Product Viewport -->
+    <main class="viewport" id="app-viewport">
+      <!-- ==================== STEP 1: SUPPLIER SCOPED INVITE ==================== -->
+      <section class="view-panel is-active" id="view-step-1" data-view="1" aria-label="Supplier brand-scoped invite view">
+        <div class="workspace-frame">
+          <aside class="ws-rail" aria-label="Supplier workspace navigation">
+            <div class="ws-mark">S<span class="wordmark-dot">.</span></div>
+            <div class="ws-rail-icons">
+              <button type="button" class="rail-icon" title="Overview" data-jump-step="3" data-subtab="velocity">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              </button>
+              <button type="button" class="rail-icon" title="Retail Velocity" data-jump-step="3" data-subtab="velocity">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </button>
+              <button type="button" class="rail-icon is-active" title="Retailer Invites & SKU Scope" aria-current="page">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>
+              </button>
+              <button type="button" class="rail-icon" title="Alerts & Focus" data-jump-step="3" data-subtab="alerts">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                <span class="rail-badge">3</span>
+              </button>
+              <button type="button" class="rail-icon" title="Morning Route Brief" data-jump-step="3" data-subtab="brief">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </button>
+            </div>
+            <div class="ws-org-chip" title="Tide & Timber Brewing Co. (Synthetic Supplier)">TT</div>
+          </aside>
+
+          <div class="ws-main">
+            <div class="ws-topbar">
+              <div class="ws-topbar-left">
+                <div class="ws-crumb-title">Store Invites &amp; SKU Scope</div>
+                <div class="ws-crumb-sub">Shared sell-through, scoped to your brand</div>
+              </div>
+              <div class="ws-topbar-right">
+                <span class="seat-pill">Supplier Admin · Tide &amp; Timber Brewing Co.</span>
+                <span class="avatar-chip">ME</span>
+              </div>
+            </div>
+
+            <div class="ws-content">
+              <div class="page-head">
+                <div>
+                  <h1>Brand-Scoped Store Invite</h1>
+                  <p class="page-sub">Select the exact SKUs you are requesting. Retailers join only by invite and never share competitor lines.</p>
+                </div>
+                <div class="head-meta">
+                  <span class="meta-pill">Territory: Coastal Maine</span>
+                  <span class="meta-pill">Assigned Rep: M. Ellis</span>
+                </div>
+              </div>
+
+              <div class="invite-grid">
+                <!-- Left: Approved SKU Allowlist -->
+                <div class="card">
+                  <div class="card-head">
+                    <div>
+                      <h2>1. Approved Brand SKU Allowlist</h2>
+                      <p class="card-sub">Only checked SKUs can pass the retailer's in-memory intake filter.</p>
+                    </div>
+                    <span class="count-chip" id="sku-selected-count">4 of 6 selected</span>
+                  </div>
+
+                  <div class="sku-list" id="invite-sku-list" role="group" aria-label="Approved SKUs for invite">
+                    <!-- Populated by app.js -->
+                  </div>
+                </div>
+
+                <!-- Right: Invite Builder & Generated Link -->
+                <div class="invite-side">
+                  <div class="card">
+                    <div class="card-head">
+                      <div>
+                        <h2>2. Target Retail Account</h2>
+                        <p class="card-sub">Store self-onboards with zero fees and full revocation control.</p>
+                      </div>
+                    </div>
+
+                    <div class="form-stack">
+                      <label class="field">
+                        <span class="field-label">Retail Store</span>
+                        <select id="invite-store-select" class="input-control">
+                          <option value="Harbor View Bottle Shop" selected>Harbor View Bottle Shop (Portland, ME)</option>
+                          <option value="Kennebec Corner Grocer">Kennebec Corner Grocer (Augusta, ME)</option>
+                          <option value="Casco Craft Beverage">Casco Craft Beverage (Freeport, ME)</option>
+                        </select>
+                      </label>
+
+                      <label class="field">
+                        <span class="field-label">Assigned Territory Rep</span>
+                        <input type="text" class="input-control" value="M. Ellis — Coastal Maine Territory" readonly />
+                      </label>
+
+                      <div class="scope-rules-box">
+                        <div class="scope-rule">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                          <span>Read-only POS connect or CSV drop</span>
+                        </div>
+                        <div class="scope-rule">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                          <span>Unapproved SKUs discarded in memory before storage</span>
+                        </div>
+                        <div class="scope-rule">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                          <span>One-click retailer pause or hard-delete revoke</span>
+                        </div>
+                      </div>
+
+                      <button type="button" class="btn-primary btn-full" id="generate-invite-btn">
+                        Generate Scoped Store Invite
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Generated Invite Card -->
+                  <div class="card invite-ready-card" id="invite-ready-card">
+                    <div class="invite-ready-head">
+                      <span class="status-pill status-teal">
+                        <span class="status-dot"></span>
+                        Invite Link Ready
+                      </span>
+                      <span class="mono-sm" id="invite-token-id">grant_hv_842c</span>
+                    </div>
+                    <p class="invite-ready-desc" id="invite-ready-desc">
+                      Scoped for <strong>Harbor View Bottle Shop</strong> with <strong>4 approved SKUs</strong> from Tide &amp; Timber Brewing Co.
+                    </p>
+                    <div class="invite-url-box">
+                      <code class="mono-url" id="invite-url-text">https://demo.slateops.local/claim/grant_hv_842c</code>
+                      <button type="button" class="btn-outline btn-xs" id="copy-invite-btn">Copy</button>
+                    </div>
+                    <button type="button" class="btn-teal btn-full" id="open-as-buyer-btn">
+                      <span>Open Invite as Retail Buyer</span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 2: RETAILER PRIVACY FILTER & STORE HOME ==================== -->
+      <section class="view-panel" id="view-step-2" data-view="2" aria-label="Retailer consent and zero-competitor intake view">
+        <div class="retailer-shell">
+          <div class="retailer-topbar">
+            <div class="retailer-topbar-left">
+              <span class="wordmark">SlateOps<span class="wordmark-dot">.</span></span>
+              <span class="store-home-pill">Store Home</span>
+            </div>
+            <div class="retailer-topbar-right">
+              <span class="store-id-badge">HV</span>
+              <span class="store-id-name" id="retailer-top-store-name">Harbor View Bottle Shop</span>
+              <span class="avatar-chip">RB</span>
+            </div>
+          </div>
+
+          <div class="retailer-container">
+            <!-- Phase A: Consent & Intake Runner -->
+            <div class="card retailer-main-card" id="retailer-intake-card">
+              <div class="retailer-card-header">
+                <div>
+                  <div class="retailer-kicker-row">
+                    <span class="retailer-kicker" id="retailer-kicker-store">Harbor View Bottle Shop</span>
+                    <span class="status-pill status-amber" id="retailer-grant-pill">
+                      <span class="status-dot"></span>
+                      Pending Approval
+                    </span>
+                  </div>
+                  <h1 class="retailer-brand-title">Tide &amp; Timber Brewing Co.</h1>
+                  <p class="retailer-sub">Invited you to share brand-only sell-through for <strong id="retailer-sku-count-label">4 approved SKUs</strong>. Free for retailers.</p>
+                </div>
+                <span class="consent-tag">POS Consent v1.0</span>
+              </div>
+
+              <div class="intake-two-col">
+                <div class="intake-col">
+                  <h2 class="section-sm-title">1. Choose Intake Method (Read-Only)</h2>
+                  <div class="method-grid" role="radiogroup" aria-label="POS intake method">
+                    <button type="button" class="method-btn is-selected" data-method="square_csv" aria-pressed="true">
+                      <span class="method-title">Square POS (Read-Only)</span>
+                      <span class="method-desc">OAuth read-only orders sync or CSV export</span>
+                    </button>
+                    <button type="button" class="method-btn" data-method="legacy_csv" aria-pressed="false">
+                      <span class="method-title">Legacy POS CSV Drop</span>
+                      <span class="method-desc">Scheduled nightly report or weekly upload</span>
+                    </button>
+                  </div>
+
+                  <div class="privacy-pledge">
+                    <div class="pledge-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <div>
+                      <strong>Zero-competitor boundary:</strong> Register lines are matched in memory against your approved SKU list below. Every other item in the store is discarded before storage — never logged, stored, or shown to the supplier.
+                    </div>
+                  </div>
+
+                  <label class="consent-check">
+                    <input type="checkbox" id="consent-checkbox" checked />
+                    <span>I approve sharing register sales strictly for the listed Tide &amp; Timber SKUs. I can pause or revoke and purge stored history at any time.</span>
+                  </label>
+
+                  <button type="button" class="btn-teal btn-full btn-lg" id="run-import-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                    <span>Approve &amp; Run Sample POS Import (2,661 Lines)</span>
+                  </button>
+                </div>
+
+                <!-- Live In-Memory Filter Monitor -->
+                <div class="intake-col">
+                  <div class="monitor-head">
+                    <h2 class="section-sm-title">2. In-Memory Filter Preview</h2>
+                    <span class="mono-sm" id="filter-status-label">Ready · 2,661 sample lines</span>
+                  </div>
+                  <div class="filter-stream" id="filter-stream" aria-live="polite">
+                    <!-- Rows rendered by app.js -->
+                  </div>
+                  <div class="filter-counters">
+                    <div class="counter-box counter-discard">
+                      <span class="counter-label">Discarded in memory</span>
+                      <span class="counter-val mono-num" id="live-discard-count">0</span>
+                    </div>
+                    <div class="counter-box counter-keep">
+                      <span class="counter-label">Approved brand lines kept</span>
+                      <span class="counter-val mono-num" id="live-keep-count">0</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phase B: Active Store Brand Brief (Mirrors real retailer.png!) -->
+            <div class="card retailer-main-card is-hidden" id="retailer-brief-card">
+              <div class="retailer-card-header">
+                <div>
+                  <div class="retailer-kicker-row">
+                    <span class="retailer-kicker" id="brief-store-name">Harbor View Bottle Shop</span>
+                    <span class="status-pill status-teal" id="brief-status-pill">
+                      <span class="status-dot"></span>
+                      Active
+                    </span>
+                  </div>
+                  <h1 class="retailer-brand-title">Tide &amp; Timber Brewing Co.</h1>
+                </div>
+                <div class="brief-header-actions">
+                  <span class="sync-pill" id="brief-sync-pill"><span class="sync-dot"></span>Synced just now</span>
+                </div>
+              </div>
+
+              <div class="brief-subhead">
+                <div>
+                  <div class="brief-section-label">Brand Performance</div>
+                  <div class="brief-source-line" id="brief-source-line">Connected via Square · Harbor View Bottle Shop</div>
+                </div>
+                <div class="brief-control-btns">
+                  <button type="button" class="btn-outline btn-xs" id="replay-filter-btn">Replay Filter</button>
+                  <button type="button" class="btn-outline btn-xs" id="pause-grant-btn">Pause Sync</button>
+                  <button type="button" class="btn-danger-outline btn-xs" id="revoke-grant-btn">Revoke &amp; Purge</button>
+                </div>
+              </div>
+
+              <!-- Revoked state banner (hidden unless revoked) -->
+              <div class="revoked-banner is-hidden" id="revoked-banner" role="status">
+                <div>
+                  <strong>Grant revoked &amp; history purged.</strong> OAuth token scrubbed and all 501 stored POS rows hard-deleted. Future syncs are blocked.
+                </div>
+                <button type="button" class="btn-outline btn-xs" id="restore-grant-btn">Restore Demo Grant</button>
+              </div>
+
+              <!-- 4 KPI Cards (exact match to real retailer.png) -->
+              <div class="kpi-strip-4" id="brief-kpis">
+                <div class="kpi-cell">
+                  <div class="kpi-label">Units Sold (30d)</div>
+                  <div class="kpi-value mono-num" id="brief-units">501</div>
+                </div>
+                <div class="kpi-cell">
+                  <div class="kpi-label">Weekly Velocity (UPSW)</div>
+                  <div class="kpi-value mono-num" id="brief-upsw">116.9</div>
+                </div>
+                <div class="kpi-cell">
+                  <div class="kpi-label">30-day Trend</div>
+                  <div class="kpi-value mono-num" id="brief-trend">-5.65%</div>
+                </div>
+                <div class="kpi-cell">
+                  <div class="kpi-label">Top Moving SKU</div>
+                  <div class="kpi-value kpi-value-text" id="brief-top-sku">Breakwater Hazy IPA</div>
+                </div>
+              </div>
+
+              <!-- THE LINGER MOMENT: Soft Coastal Teal Privacy Proof Banner -->
+              <div class="privacy-proof-banner" id="privacy-proof-banner">
+                <div class="proof-main">
+                  <span class="proof-num mono-num" id="proof-discard-num">2,160</span>
+                  <span class="proof-text">Non-brand lines discarded before storage</span>
+                </div>
+                <span class="proof-sub">0 competitor SKUs stored · Forced RLS active</span>
+              </div>
+
+              <div class="brief-action-row">
+                <button type="button" class="btn-outline" id="copy-brief-btn">Copy Brief</button>
+                <button type="button" class="btn-teal" id="jump-to-rep-btn">
+                  <span>See What the Supplier Rep Receives</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+
+              <div class="approved-skus-section">
+                <h2 class="approved-skus-title">Approved SKUs</h2>
+                <div class="approved-skus-list" id="retailer-approved-list">
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 3: REP SHELF ALERTS, VELOCITY & ROUTE BRIEF ==================== -->
+      <section class="view-panel" id="view-step-3" data-view="3" aria-label="Supplier rep deterministic shelf alerts and velocity view">
+        <div class="workspace-frame">
+          <aside class="ws-rail" aria-label="Rep workspace navigation">
+            <div class="ws-mark">S<span class="wordmark-dot">.</span></div>
+            <div class="ws-rail-icons">
+              <button type="button" class="rail-icon" title="Back to Store Invites" data-jump-step="1">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>
+              </button>
+              <button type="button" class="rail-icon is-active" id="rail-alerts-btn" title="Alerts & Focus" data-subtab="alerts">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                <span class="rail-badge" id="rail-alert-count">3</span>
+              </button>
+              <button type="button" class="rail-icon" id="rail-velocity-btn" title="Retail Velocity" data-subtab="velocity">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </button>
+              <button type="button" class="rail-icon" id="rail-brief-btn" title="6:30 AM Morning Route Brief" data-subtab="brief">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </button>
+            </div>
+            <div class="ws-org-chip" title="Tide & Timber Brewing Co.">TT</div>
+          </aside>
+
+          <div class="ws-main">
+            <div class="ws-topbar">
+              <div class="ws-topbar-left">
+                <div class="ws-crumb-title" id="rep-topbar-title">Alerts &amp; Focus</div>
+                <div class="ws-crumb-sub" id="rep-topbar-sub">Live register signals · Territory-scoped</div>
+              </div>
+              <div class="ws-topbar-right">
+                <div class="subtab-bar" role="tablist" aria-label="Rep action views">
+                  <button type="button" class="subtab-btn is-active" role="tab" aria-selected="true" data-subtab="alerts">Alerts &amp; Focus</button>
+                  <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="velocity">Retail Velocity</button>
+                  <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-subtab="brief">6:30 AM Route Brief</button>
+                </div>
+                <span class="sync-pill hide-sm"><span class="sync-dot"></span>Synced 4m ago</span>
+                <span class="avatar-chip">ME</span>
+              </div>
+            </div>
+
+            <div class="ws-content">
+              <!-- SUBTAB A: ALERTS & FOCUS (Mirrors signals.png) -->
+              <div class="subview is-active" id="subview-alerts" role="tabpanel">
+                <div class="page-head">
+                  <div>
+                    <h1>Alerts &amp; Focus</h1>
+                    <p class="page-sub">Deterministic POS-only shelf signals computed in SQL. Zero LLM inference, zero blended distributor estimates.</p>
+                  </div>
+                  <span class="meta-pill">Seat: Territory Rep · Coastal Maine</span>
+                </div>
+
+                <div class="filter-pills" id="alert-filter-pills" role="group" aria-label="Filter alerts by type">
+                  <button type="button" class="pill-btn is-active" data-filter="all">All <span class="pill-count">3</span></button>
+                  <button type="button" class="pill-btn" data-filter="silent">Silent Shelf <span class="pill-count">1</span></button>
+                  <button type="button" class="pill-btn" data-filter="drop">Velocity Drop <span class="pill-count">1</span></button>
+                  <button type="button" class="pill-btn" data-filter="surge">Velocity Surge <span class="pill-count">1</span></button>
+                  <button type="button" class="pill-btn" data-filter="discrepancy">Retailer Discrepancy <span class="pill-count">0</span></button>
+                </div>
+
+                <div class="card">
+                  <div class="card-head">
+                    <h2>Open POS Priority Alerts</h2>
+                    <span class="mono-sm">Rule engine · SQL deterministic thresholds</span>
+                  </div>
+                  <div class="alert-list" id="alert-list">
+                    <!-- Populated by app.js -->
+                  </div>
+                </div>
+
+                <!-- Separate Lanes Callout -->
+                <div class="lane-strip">
+                  <div class="lane-badge">Data Architecture Boundary</div>
+                  <p><strong>Consented POS register sales</strong> and <strong>wholesale depletions</strong> sit in separate tables and are never blended. Reps always see what actually scanned at the register before walking in for the next order.</p>
+                </div>
+              </div>
+
+              <!-- SUBTAB B: RETAIL VELOCITY (Mirrors velocity.png) -->
+              <div class="subview" id="subview-velocity" role="tabpanel">
+                <div class="page-head">
+                  <div>
+                    <h1>Retail Velocity</h1>
+                    <p class="page-sub">Shared sell-through, scoped to your brand.</p>
+                  </div>
+                  <span class="mono-sm">Consented POS sales · 30d window</span>
+                </div>
+
+                <div class="velocity-controls">
+                  <input type="search" id="velocity-search" class="input-control velocity-search" placeholder="Filter SKU code or product name..." aria-label="Filter SKU code or product name" />
+                  <select id="velocity-tier-filter" class="input-control velocity-select" aria-label="Filter by velocity tier">
+                    <option value="all">All tiers</option>
+                    <option value="Surging">Surging</option>
+                    <option value="Steady">Steady</option>
+                    <option value="Slowing">Slowing</option>
+                    <option value="Silent">Silent</option>
+                  </select>
+                </div>
+
+                <div class="kpi-strip-4 kpi-strip-card">
+                  <div class="kpi-cell">
+                    <div class="kpi-label">Units Sold</div>
+                    <div class="kpi-value mono-num">1,455</div>
+                  </div>
+                  <div class="kpi-cell">
+                    <div class="kpi-label">Weekly Velocity</div>
+                    <div class="kpi-value mono-num">339.5</div>
+                  </div>
+                  <div class="kpi-cell">
+                    <div class="kpi-label">Net Sales</div>
+                    <div class="kpi-value mono-num">$22,058.45</div>
+                  </div>
+                  <div class="kpi-cell">
+                    <div class="kpi-label">Discount Share</div>
+                    <div class="kpi-value mono-num">13.1%</div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-head">
+                    <h2>SKU Velocity</h2>
+                    <span class="mono-sm" id="velocity-count-label">6 of 6 SKUs</span>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Product / SKU</th>
+                          <th>Tier</th>
+                          <th class="num-col">Units Sold</th>
+                          <th>UPSW</th>
+                          <th class="num-col">vs. Prior</th>
+                          <th class="num-col">Net Sales</th>
+                          <th class="num-col">Discount Share</th>
+                        </tr>
+                      </thead>
+                      <tbody id="velocity-tbody">
+                        <!-- Populated by app.js -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SUBTAB C: 6:30 AM MORNING ROUTE BRIEF -->
+              <div class="subview" id="subview-brief" role="tabpanel">
+                <div class="page-head">
+                  <div>
+                    <h1>Morning Route Brief</h1>
+                    <p class="page-sub">One territory-scoped 6:30 AM ET digest per rep — replacing noisy per-SKU email alerts.</p>
+                  </div>
+                  <span class="meta-pill">Delivery: 6:30 AM ET · M. Ellis</span>
+                </div>
+
+                <div class="card email-preview-card">
+                  <div class="email-meta">
+                    <div><span class="email-meta-k">To:</span> <span>m.ellis@tideandtimber.example (Territory Rep)</span></div>
+                    <div><span class="email-meta-k">Subject:</span> <strong>Coastal Maine Route Brief — 3 priority shelf actions today</strong></div>
+                    <div><span class="email-meta-k">Scope:</span> <span>3 assigned stores · Brand-only consented POS data</span></div>
+                  </div>
+
+                  <div class="email-body">
+                    <p class="email-lead">Good morning — here are the 3 accounts in your territory with register changes to act on before orders lock:</p>
+                    <div class="email-items">
+                      <div class="email-item email-item-high">
+                        <div class="email-item-head">
+                          <span class="sev-pill sev-high"><span class="sev-dot"></span>High · Silent Shelf</span>
+                          <span class="mono-sm">Action: Verify shelf / reorder</span>
+                        </div>
+                        <strong>Kennebec Corner Grocer · Dockside Kolsch</strong>
+                        <p>No register scans in 5 days after steady 18 units/week. Wholesale invoice showed 4 cases delivered 11 days ago — check back room or out-of-stock tag before Thursday reorder.</p>
+                      </div>
+
+                      <div class="email-item email-item-high">
+                        <div class="email-item-head">
+                          <span class="sev-pill sev-high"><span class="sev-dot"></span>High · Velocity Drop</span>
+                          <span class="mono-sm">Action: Check placement</span>
+                        </div>
+                        <strong>Casco Craft Beverage · Harbor Line Pale Ale</strong>
+                        <p>Weekly register velocity fell 42% over the last 14 days (down from 26.4 to 15.3 UPSW). Confirm endcap wasn't rotated out ahead of weekend traffic.</p>
+                      </div>
+
+                      <div class="email-item email-item-med">
+                        <div class="email-item-head">
+                          <span class="sev-pill sev-med"><span class="sev-dot"></span>Medium · Velocity Surge</span>
+                          <span class="mono-sm">Action: Pitch extra facing</span>
+                        </div>
+                        <strong>Harbor View Bottle Shop · Breakwater Hazy IPA</strong>
+                        <p>Weekly sales rose 52% over the last 14 days (100.8 UPSW). Strong candidate for a second cold-box facing before Friday delivery.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Status Strip -->
+    <footer class="demo-footer">
+      <div class="demo-footer-inner">
+        <span><strong>SlateOps 2.0</strong> · Interactive demo on synthetic data (Tide &amp; Timber Brewing Co.).</span>
+        <span>Live production build is invite-only, tested end-to-end on synthetic data; live store connections pending Maine compliance review.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-over: Buyer Drop-In Sheet -->
+  <div class="drawer-backdrop is-hidden" id="dropin-backdrop" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dropin-title">
+      <div class="drawer-head">
+        <div>
+          <span class="drawer-kicker">Buyer Drop-In Sheet · Consented POS Only</span>
+          <h2 id="dropin-title">Account Sell-Through Summary</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-dropin-btn" aria-label="Close summary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="dropin-body">
+        <!-- Populated by app.js -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal: Build Notes (Recruiter Context) -->
+  <div class="modal-backdrop is-hidden" id="notes-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="notes-title">
+      <div class="modal-head">
+        <div>
+          <span class="drawer-kicker">Recruiter Context · Built by Faisal Gurwala</span>
+          <h2 id="notes-title">SlateOps 2.0 — Problem, Tradeoff &amp; Build Proof</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-notes-btn" aria-label="Close build notes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="notes-block">
+          <h3>The Problem</h3>
+          <p>In independent beverage retail, distributor depletion reports show what shipped out of a warehouse — not what actually sold off the shelf. Independent store buyers refuse raw POS feeds because they expose competitor pricing and margins. SlateOps gives supplier reps register-level signals to act on before the next reorder while letting retailers share only approved brand SKUs.</p>
+        </div>
+
+        <div class="notes-block">
+          <h3>The Design Tradeoff</h3>
+          <p><strong>In-memory filtering before storage + deterministic SQL/code math</strong> — instead of storing raw store receipts in a data lake or running an LLM in the runtime sell-through and alert loop. We give up retroactive backfills if a brand adds a new SKU later and open-ended AI basket queries. In return, competitor lines are never retained, retailers can see exactly what was discarded, and sell-through math is fast and repeatable with zero runtime inference cost. Live store connections are pending Maine compliance review.</p>
+        </div>
+
+        <div class="notes-proof-grid">
+          <div class="proof-stat">
+            <span class="proof-stat-val mono-num">27</span>
+            <span class="proof-stat-label">Audited Codex build slices</span>
+          </div>
+          <div class="proof-stat">
+            <span class="proof-stat-val mono-num">422</span>
+            <span class="proof-stat-label">Passing unit &amp; integration tests</span>
+          </div>
+          <div class="proof-stat">
+            <span class="proof-stat-val mono-num">21</span>
+            <span class="proof-stat-label">Tables with forced Postgres RLS</span>
+          </div>
+        </div>
+
+        <p class="notes-status">
+          <strong>Current status:</strong> Live, invite-only production app tested end-to-end on synthetic data; live store connections pending Maine compliance review. This standalone interactive demo uses synthetic data only and exposes no proprietary backend code.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
