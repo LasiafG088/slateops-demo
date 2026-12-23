@@ -122,7 +122,7 @@
                       <h2>1. Approved Brand SKU Allowlist</h2>
                       <p class="card-sub">Only checked SKUs can pass the retailer's in-memory intake filter.</p>
                     </div>
-                    <span class="count-chip" id="sku-selected-count">4 of 6 selected</span>
+                    <span class="count-chip" id="sku-selected-count">5 of 6 selected</span>
                   </div>
 
                   <div class="sku-list" id="invite-sku-list" role="group" aria-label="Approved SKUs for invite">
@@ -186,7 +186,7 @@
                       <span class="mono-sm" id="invite-token-id">grant_hv_842c</span>
                     </div>
                     <p class="invite-ready-desc" id="invite-ready-desc">
-                      Scoped for <strong>Harbor View Bottle Shop</strong> with <strong>4 approved SKUs</strong> from Tide &amp; Timber Brewing Co.
+                      Scoped for <strong>Harbor View Bottle Shop</strong> with <strong>5 approved SKUs</strong> from Tide &amp; Timber Brewing Co.
                     </p>
                     <div class="invite-url-box">
                       <code class="mono-url" id="invite-url-text">https://demo.slateops.local/claim/grant_hv_842c</code>
@@ -210,7 +210,7 @@
           <div class="retailer-topbar">
             <div class="retailer-topbar-left">
               <span class="wordmark">SlateOps<span class="wordmark-dot">.</span></span>
-              <span class="store-home-pill">Store Home</span>
+              <button type="button" class="store-home-pill" id="store-home-btn" title="Return to Store Home overview">Store Home</button>
             </div>
             <div class="retailer-topbar-right">
               <span class="store-id-badge">HV</span>
@@ -232,7 +232,7 @@
                     </span>
                   </div>
                   <h1 class="retailer-brand-title">Tide &amp; Timber Brewing Co.</h1>
-                  <p class="retailer-sub">Invited you to share brand-only sell-through for <strong id="retailer-sku-count-label">4 approved SKUs</strong>. Free for retailers.</p>
+                  <p class="retailer-sub">Invited you to share brand-only sell-through for <strong id="retailer-sku-count-label">5 approved SKUs</strong>. Free for retailers.</p>
                 </div>
                 <span class="consent-tag">POS Consent v1.0</span>
               </div>
@@ -327,7 +327,7 @@
               <!-- Revoked state banner (hidden unless revoked) -->
               <div class="revoked-banner is-hidden" id="revoked-banner" role="status">
                 <div>
-                  <strong>Grant revoked &amp; history purged.</strong> OAuth token scrubbed and all 501 stored POS rows hard-deleted. Future syncs are blocked.
+                  <strong>Grant revoked &amp; history purged.</strong> OAuth token scrubbed and all <span id="revoked-row-count">559</span> stored POS rows hard-deleted. Future syncs are blocked.
                 </div>
                 <button type="button" class="btn-outline btn-xs" id="restore-grant-btn">Restore Demo Grant</button>
               </div>
@@ -335,16 +335,16 @@
               <!-- 4 KPI Cards (exact match to real retailer.png) -->
               <div class="kpi-strip-4" id="brief-kpis">
                 <div class="kpi-cell">
-                  <div class="kpi-label">Units Sold (30d)</div>
-                  <div class="kpi-value mono-num" id="brief-units">501</div>
+                  <div class="kpi-label">Units Sold (30d · 1 Store)</div>
+                  <div class="kpi-value mono-num" id="brief-units">559</div>
                 </div>
                 <div class="kpi-cell">
-                  <div class="kpi-label">Weekly Velocity (UPSW)</div>
-                  <div class="kpi-value mono-num" id="brief-upsw">116.9</div>
+                  <div class="kpi-label">Weekly Velocity (1 Store · UPSW)</div>
+                  <div class="kpi-value mono-num" id="brief-upsw">130.4</div>
                 </div>
                 <div class="kpi-cell">
                   <div class="kpi-label">30-day Trend</div>
-                  <div class="kpi-value mono-num" id="brief-trend">-5.65%</div>
+                  <div class="kpi-value mono-num" id="brief-trend">+11.8%</div>
                 </div>
                 <div class="kpi-cell">
                   <div class="kpi-label">Top Moving SKU</div>
@@ -355,10 +355,10 @@
               <!-- THE LINGER MOMENT: Soft Coastal Teal Privacy Proof Banner -->
               <div class="privacy-proof-banner" id="privacy-proof-banner">
                 <div class="proof-main">
-                  <span class="proof-num mono-num" id="proof-discard-num">2,160</span>
-                  <span class="proof-text">Non-brand lines discarded before storage</span>
+                  <span class="proof-num mono-num" id="proof-discard-num">2,102</span>
+                  <span class="proof-text" id="proof-discard-text">Non-brand &amp; unapproved lines discarded before storage</span>
                 </div>
-                <span class="proof-sub">0 competitor SKUs stored · Forced RLS active</span>
+                <span class="proof-sub" id="proof-keep-summary">559 approved lines kept · 0 competitor SKUs stored · Forced RLS active</span>
               </div>
 
               <div class="brief-action-row">
@@ -431,12 +431,14 @@
                   <span class="meta-pill">Seat: Territory Rep · Coastal Maine</span>
                 </div>
 
+                <div class="scope-banner" id="rep-scope-banner" role="status"></div>
+
                 <div class="filter-pills" id="alert-filter-pills" role="group" aria-label="Filter alerts by type">
-                  <button type="button" class="pill-btn is-active" data-filter="all">All <span class="pill-count">3</span></button>
-                  <button type="button" class="pill-btn" data-filter="silent">Silent Shelf <span class="pill-count">1</span></button>
-                  <button type="button" class="pill-btn" data-filter="drop">Velocity Drop <span class="pill-count">1</span></button>
-                  <button type="button" class="pill-btn" data-filter="surge">Velocity Surge <span class="pill-count">1</span></button>
-                  <button type="button" class="pill-btn" data-filter="discrepancy">Retailer Discrepancy <span class="pill-count">0</span></button>
+                  <button type="button" class="pill-btn is-active" data-filter="all">All <span class="pill-count" id="pill-count-all">3</span></button>
+                  <button type="button" class="pill-btn" data-filter="silent">Silent Shelf <span class="pill-count" id="pill-count-silent">1</span></button>
+                  <button type="button" class="pill-btn" data-filter="drop">Velocity Drop <span class="pill-count" id="pill-count-drop">1</span></button>
+                  <button type="button" class="pill-btn" data-filter="surge">Velocity Surge <span class="pill-count" id="pill-count-surge">1</span></button>
+                  <button type="button" class="pill-btn" data-filter="discrepancy">Retailer Discrepancy <span class="pill-count" id="pill-count-discrepancy">0</span></button>
                 </div>
 
                 <div class="card">
@@ -463,8 +465,10 @@
                     <h1>Retail Velocity</h1>
                     <p class="page-sub">Shared sell-through, scoped to your brand.</p>
                   </div>
-                  <span class="mono-sm">Consented POS sales · 30d window</span>
+                  <span class="mono-sm" id="velocity-window-pill">Consented POS sales · 3 stores · 30d window</span>
                 </div>
+
+                <div class="scope-banner" id="velocity-consent-banner" role="status"></div>
 
                 <div class="velocity-controls">
                   <input type="search" id="velocity-search" class="input-control velocity-search" placeholder="Filter SKU code or product name..." aria-label="Filter SKU code or product name" />
@@ -477,29 +481,35 @@
                   </select>
                 </div>
 
+                <div class="velocity-scope-bar" id="velocity-scope-bar">
+                  <span class="mono-sm" id="velocity-kpi-scope-label">KPI Scope: All 5 approved SKUs · 3 active stores · 30d</span>
+                  <button type="button" class="btn-outline btn-xs is-hidden" id="clear-velocity-filter-btn">Clear Filter</button>
+                </div>
+
                 <div class="kpi-strip-4 kpi-strip-card">
                   <div class="kpi-cell">
-                    <div class="kpi-label">Units Sold</div>
-                    <div class="kpi-value mono-num">1,455</div>
+                    <div class="kpi-label" id="vel-kpi-units-label">Units Sold (30d · 3 stores)</div>
+                    <div class="kpi-value mono-num" id="vel-kpi-units">1,455</div>
                   </div>
                   <div class="kpi-cell">
-                    <div class="kpi-label">Weekly Velocity</div>
-                    <div class="kpi-value mono-num">339.5</div>
+                    <div class="kpi-label" id="vel-kpi-upsw-label">Weekly Velocity (UPSW · 3 stores)</div>
+                    <div class="kpi-value mono-num" id="vel-kpi-upsw">113.2</div>
+                    <div class="kpi-sub mono-sm" id="vel-kpi-weekly-sub">339.5 total units/wk across 3 stores</div>
                   </div>
                   <div class="kpi-cell">
-                    <div class="kpi-label">Net Sales</div>
-                    <div class="kpi-value mono-num">$22,058.45</div>
+                    <div class="kpi-label">Net Sales (Filtered Scope)</div>
+                    <div class="kpi-value mono-num" id="vel-kpi-net">$22,058.45</div>
                   </div>
                   <div class="kpi-cell">
                     <div class="kpi-label">Discount Share</div>
-                    <div class="kpi-value mono-num">13.1%</div>
+                    <div class="kpi-value mono-num" id="vel-kpi-discount">13.1%</div>
                   </div>
                 </div>
 
                 <div class="card">
                   <div class="card-head">
                     <h2>SKU Velocity</h2>
-                    <span class="mono-sm" id="velocity-count-label">6 of 6 SKUs</span>
+                    <span class="mono-sm" id="velocity-count-label">5 of 5 approved SKUs</span>
                   </div>
                   <div class="table-wrap">
                     <table class="data-table">
@@ -507,8 +517,8 @@
                         <tr>
                           <th>Product / SKU</th>
                           <th>Tier</th>
-                          <th class="num-col">Units Sold</th>
-                          <th>UPSW</th>
+                          <th class="num-col">Units Sold (30d)</th>
+                          <th title="Units Per Store Per Week = 30d units ÷ (30/7) weeks ÷ active stores">UPSW <span class="th-sub" id="upsw-col-sub">(3 stores)</span></th>
                           <th class="num-col">vs. Prior</th>
                           <th class="num-col">Net Sales</th>
                           <th class="num-col">Discount Share</th>
@@ -535,39 +545,14 @@
                 <div class="card email-preview-card">
                   <div class="email-meta">
                     <div><span class="email-meta-k">To:</span> <span>m.ellis@tideandtimber.example (Territory Rep)</span></div>
-                    <div><span class="email-meta-k">Subject:</span> <strong>Coastal Maine Route Brief — 3 priority shelf actions today</strong></div>
-                    <div><span class="email-meta-k">Scope:</span> <span>3 assigned stores · Brand-only consented POS data</span></div>
+                    <div><span class="email-meta-k">Subject:</span> <strong id="brief-subject-text">Coastal Maine Route Brief — 3 priority shelf actions today</strong></div>
+                    <div><span class="email-meta-k">Scope:</span> <span id="brief-scope-text">3 assigned stores · 5 approved SKUs · Brand-only consented POS data</span></div>
                   </div>
 
                   <div class="email-body">
-                    <p class="email-lead">Good morning — here are the 3 accounts in your territory with register changes to act on before orders lock:</p>
-                    <div class="email-items">
-                      <div class="email-item email-item-high">
-                        <div class="email-item-head">
-                          <span class="sev-pill sev-high"><span class="sev-dot"></span>High · Silent Shelf</span>
-                          <span class="mono-sm">Action: Verify shelf / reorder</span>
-                        </div>
-                        <strong>Kennebec Corner Grocer · Dockside Kolsch</strong>
-                        <p>No register scans in 5 days after steady 18 units/week. Wholesale invoice showed 4 cases delivered 11 days ago — check back room or out-of-stock tag before Thursday reorder.</p>
-                      </div>
-
-                      <div class="email-item email-item-high">
-                        <div class="email-item-head">
-                          <span class="sev-pill sev-high"><span class="sev-dot"></span>High · Velocity Drop</span>
-                          <span class="mono-sm">Action: Check placement</span>
-                        </div>
-                        <strong>Casco Craft Beverage · Harbor Line Pale Ale</strong>
-                        <p>Weekly register velocity fell 42% over the last 14 days (down from 26.4 to 15.3 UPSW). Confirm endcap wasn't rotated out ahead of weekend traffic.</p>
-                      </div>
-
-                      <div class="email-item email-item-med">
-                        <div class="email-item-head">
-                          <span class="sev-pill sev-med"><span class="sev-dot"></span>Medium · Velocity Surge</span>
-                          <span class="mono-sm">Action: Pitch extra facing</span>
-                        </div>
-                        <strong>Harbor View Bottle Shop · Breakwater Hazy IPA</strong>
-                        <p>Weekly sales rose 52% over the last 14 days (100.8 UPSW). Strong candidate for a second cold-box facing before Friday delivery.</p>
-                      </div>
+                    <p class="email-lead" id="brief-lead-text">Good morning — here are the 3 accounts in your territory with register changes to act on before orders lock:</p>
+                    <div class="email-items" id="brief-email-items">
+                      <!-- Populated dynamically by app.js based on active consent scope -->
                     </div>
                   </div>
                 </div>
@@ -582,7 +567,7 @@
     <footer class="demo-footer">
       <div class="demo-footer-inner">
         <span><strong>SlateOps 2.0</strong> · Interactive demo on synthetic data (Tide &amp; Timber Brewing Co.).</span>
-        <span>Live production build is invite-only, tested end-to-end on synthetic data; live store connections pending Maine compliance review.</span>
+        <span>Live production build is invite-only, tested end-to-end on synthetic data; live store connections pending compliance review.</span>
       </div>
     </footer>
   </div>
@@ -625,26 +610,26 @@
 
         <div class="notes-block">
           <h3>The Design Tradeoff</h3>
-          <p><strong>In-memory filtering before storage + deterministic SQL/code math</strong> — instead of storing raw store receipts in a data lake or running an LLM in the runtime sell-through and alert loop. We give up retroactive backfills if a brand adds a new SKU later and open-ended AI basket queries. In return, competitor lines are never retained, retailers can see exactly what was discarded, and sell-through math is fast and repeatable with zero runtime inference cost. Live store connections are pending Maine compliance review.</p>
+          <p><strong>In-memory filtering before storage + deterministic SQL/code math</strong> — instead of storing raw store receipts in a data lake or running an LLM in the runtime sell-through and alert loop. We give up retroactive backfills if a brand adds a new SKU later and open-ended AI basket queries. In return, competitor lines are never retained, retailers can see exactly what was discarded, and sell-through math is fast and repeatable with zero runtime inference cost. Live store connections are pending compliance review.</p>
         </div>
 
         <div class="notes-proof-grid">
           <div class="proof-stat">
-            <span class="proof-stat-val mono-num">27</span>
+            <span class="proof-stat-val mono-num">36</span>
             <span class="proof-stat-label">Audited Codex build slices</span>
           </div>
           <div class="proof-stat">
-            <span class="proof-stat-val mono-num">422</span>
-            <span class="proof-stat-label">Passing unit &amp; integration tests</span>
+            <span class="proof-stat-val mono-num">549</span>
+            <span class="proof-stat-label">Passing tests (465 offline + 84 Postgres)</span>
           </div>
           <div class="proof-stat">
-            <span class="proof-stat-val mono-num">21</span>
+            <span class="proof-stat-val mono-num">36</span>
             <span class="proof-stat-label">Tables with forced Postgres RLS</span>
           </div>
         </div>
 
         <p class="notes-status">
-          <strong>Current status:</strong> Live, invite-only production app tested end-to-end on synthetic data; live store connections pending Maine compliance review. This standalone interactive demo uses synthetic data only and exposes no proprietary backend code.
+          <strong>Current status:</strong> Live, invite-only production app tested end-to-end on synthetic data; live store connections pending compliance review. This standalone interactive demo uses synthetic data only and exposes no proprietary backend code.
         </p>
       </div>
     </div>

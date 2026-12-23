@@ -928,6 +928,12 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   color: var(--secondary);
 }
 
+.store-home-pill:hover {
+  background: var(--muted);
+  border-color: var(--strong-border);
+  color: var(--ink);
+}
+
 .store-id-badge {
   width: 28px;
   height: 28px;
@@ -1408,6 +1414,109 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 2px;
+  text-align: left;
+  padding: 0;
+  width: fit-content;
+}
+
+.approved-sku-link:hover {
+  color: var(--accent);
+}
+
+.alias-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.alias-editor {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.alias-input {
+  width: 190px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--strong-border);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink);
+}
+
+.scope-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid #C6E6E2;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--text-xs);
+  margin-bottom: var(--space-4);
+}
+
+.scope-banner.is-warn {
+  border-color: var(--amber-border);
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.scope-banner.is-danger {
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.scope-banner-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scope-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.velocity-scope-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.kpi-sub {
+  margin-top: 3px;
+  font-size: 0.7rem;
+  color: var(--muted-ink);
+}
+
+.th-sub {
+  font-weight: 400;
+  color: var(--muted-ink);
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 /* ==================== STEP 3: REP ALERTS, VELOCITY, BRIEF ==================== */
